@@ -9,9 +9,9 @@ Status: version 1.0.0, shown under the folder list.
 
 ## Install
 
-Install the APK from the [Releases](https://github.com/t7ko/android-folder-player/releases)
+Install the APK from the [Releases](https://github.com/t7ko-ai-projects/android-folder-player/releases)
 page, or with [Obtainium](https://github.com/ImranR98/Obtainium) from
-`https://github.com/t7ko/android-folder-player`, which also installs updates.
+`https://github.com/t7ko-ai-projects/android-folder-player`, which also installs updates.
 
 If Obtainium cannot install the app or an update, often with an unclear error message,
 the likely cause is Google Play Protect, which may block apps that are not on Google
