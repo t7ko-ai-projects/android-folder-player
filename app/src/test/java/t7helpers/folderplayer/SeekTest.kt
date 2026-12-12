@@ -1,10 +1,34 @@
 package t7helpers.folderplayer
 
+import kotlin.random.Random
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SeekTest {
     private val hour = 3_600_000L
+
+    @Test
+    fun randomPositionCoversTheFileButNotItsLastSeconds() {
+        val random = Random(1)
+        val positions = List(2000) { Seek.randomPosition(hour, random) }
+        assertTrue(positions.all { it in 0 until hour - Seek.RANDOM_END_MARGIN_MS })
+        // Spread over the whole file: every tenth of it is hit.
+        assertEquals(10, positions.map { it * 10 / hour }.toSet().size)
+        // Files shorter than the margin start from the beginning.
+        assertEquals(0L, Seek.randomPosition(3_000, random))
+    }
+
+    @Test
+    fun randomIndexPicksAnotherFileEvenly() {
+        val random = Random(2)
+        val picks = List(3000) { Seek.randomIndex(current = 2, count = 4, random = random) }
+        assertEquals(setOf(0, 1, 3), picks.toSet())
+        assertTrue(picks.groupingBy { it }.eachCount().values.all { it in 850..1150 })
+        assertEquals(1, Seek.randomIndex(current = 0, count = 2, random = random))
+        // A queue of one file: that file, from its start.
+        assertEquals(0, Seek.randomIndex(current = 0, count = 1, random = random))
+    }
 
     @Test
     fun labels() {

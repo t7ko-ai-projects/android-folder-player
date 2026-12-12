@@ -5,7 +5,7 @@ lectures and long recordings: pick folders, browse their subfolders, tap a file,
 files of that folder play one after another. Big jump buttons (30 seconds to 2 hours) and
 swiping over the player move through long files quickly.
 
-Status: version 0.1.1.
+Status: version 1.0.0, shown under the folder list.
 
 ## Install
 
@@ -41,6 +41,8 @@ version and keeps offering updates.
 - Tapping a file plays it and then the other files of the same folder in order (not
   those in subfolders), and starts over after the last one. The repeat button switches
   to repeating the one file, and back.
+- The die button right of Next jumps at random: when repeating one file, to a random
+  point in it; when repeating the folder, to the start of a random other file.
 - The jump buttons move 30 s, 1 min, 5 min, 10 min, 30 min or 2 h back or forward within
   the file. Back stops at the start of the file; forward past its end goes on to the
   next file.

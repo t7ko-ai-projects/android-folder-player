@@ -132,8 +132,12 @@ fun PlayerScreen(player: PlayerConnection, onBack: () -> Unit) {
                 IconButton(onClick = { player.next() }) {
                     Icon(painterResource(R.drawable.ic_skip_next), contentDescription = "Next file")
                 }
-                // Balances the repeat button, so play stays in the middle.
-                Spacer(Modifier.size(48.dp))
+                IconButton(onClick = player::randomJump) {
+                    Icon(
+                        painterResource(R.drawable.ic_random),
+                        contentDescription = if (state.repeatOne) "Random point in this file" else "Random file",
+                    )
+                }
             }
 
             JumpRow(sign = -1) { delta -> seek(Seek.target(player.positionMs, delta, duration)) }

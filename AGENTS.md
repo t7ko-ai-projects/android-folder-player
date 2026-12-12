@@ -44,6 +44,14 @@ tracked files: the repository is public.
   stored in settings).
 - Jumps (`Seek.target`) stay within the file: back stops at 0; forward past the end lands
   on the end, so ExoPlayer moves to the next file (or restarts it in repeat one).
+- Random jump (1.0.0, the user's design; a die icon, Material "casino", right of Next,
+  where a spacer used to balance the repeat button): in repeat one, a uniform random
+  point of the file except its last 5 s (`Seek.randomPosition`); in repeat all, the start
+  of a random other file of the queue (`Seek.randomIndex`; with one file, that file from
+  its start). It starts playback either way (`PlayerConnection.randomJump`). Not the
+  shuffle icon: that reads as a mode to switch on, and this is a one-off action.
+- The version (versionName of the installed package) shows under the folder list, as
+  the user wants in every app; there is no Settings screen to put it in.
 - Scrubbing (`Seek.scrubDelta`): linear, 2 minutes for a drag across the whole width of
   the swipe area, whatever the file's length (the user's choice; at first it was
   proportional to the length, which made drags on long files too coarse). The target
@@ -131,6 +139,14 @@ files (three 20 s mp3 files and a subfolder, a 3 h mp3, m4a, flac, ogg, a jpg-on
   folder with the last file paused at the saved position; Play resumed there.
 - "Scan again" showed a newly added file and, after its folder was deleted, moved to the
   parent folder. Back goes up one level.
+
+On 2026-12-12, version 1.0.0 (debug build), same emulator and files:
+
+- The root list shows "Folder Player 1.0.0" under the hint.
+- The die sits right of Next. Repeat one, a 30 s file: five taps landed between 0:02 and
+  0:20. On the 3 h file: 1:49:30, 10:10, 38:02, 2:51:02.
+- Repeat all, a folder of two files, tapped while paused: each tap played the other file
+  from 0 (media session: PLAYING, position 0). A folder of one file: from 30:05 back to 0.
 
 Not tried yet: a real phone (vendor battery restrictions on the service), headset buttons,
 a memory card, a very large tree (scan time), audio focus with another player, Android

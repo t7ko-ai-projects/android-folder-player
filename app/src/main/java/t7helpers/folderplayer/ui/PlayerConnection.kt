@@ -102,6 +102,23 @@ class PlayerConnection(private val context: Context) {
         controller.seekTo(Seek.target(controller.currentPosition, deltaMs, controller.duration))
     }
 
+    /**
+     * In repeat one, to a random point of the file; in repeat all, to the start of a random
+     * other file of the queue. Plays either way.
+     */
+    fun randomJump() {
+        val controller = controller ?: return
+        if (controller.repeatMode == Player.REPEAT_MODE_ONE) {
+            if (controller.duration <= 0) return
+            controller.seekTo(Seek.randomPosition(controller.duration))
+        } else {
+            if (controller.mediaItemCount == 0) return
+            controller.seekTo(Seek.randomIndex(controller.currentMediaItemIndex, controller.mediaItemCount), 0)
+        }
+        if (controller.playbackState == Player.STATE_IDLE) controller.prepare()
+        controller.play()
+    }
+
     fun toggleRepeat() {
         val controller = controller ?: return
         controller.repeatMode = if (controller.repeatMode == Player.REPEAT_MODE_ONE) Player.REPEAT_MODE_ALL else Player.REPEAT_MODE_ONE

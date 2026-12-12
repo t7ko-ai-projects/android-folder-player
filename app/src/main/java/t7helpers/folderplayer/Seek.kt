@@ -1,8 +1,9 @@
 package t7helpers.folderplayer
 
 import kotlin.math.abs
+import kotlin.random.Random
 
-/** Jumps and scrubbing within the current file. */
+/** Jumps, scrubbing and random jumps. */
 object Seek {
     /** The jump buttons, each backward and forward. */
     val JUMPS_MS = listOf(30_000L, 60_000L, 5 * 60_000L, 10 * 60_000L, 30 * 60_000L, 2 * 3_600_000L)
@@ -33,6 +34,19 @@ object Seek {
 
     /** What a drag across the whole swipe area moves. */
     const val SCRUB_WIDTH_MS = 120_000L
+
+    /**
+     * The random jump in repeat one: a random point of a file of [durationMs], not in its
+     * last [RANDOM_END_MARGIN_MS], where the file would end at once.
+     */
+    fun randomPosition(durationMs: Long, random: Random = Random.Default): Long =
+        random.nextLong((durationMs - RANDOM_END_MARGIN_MS).coerceAtLeast(1))
+
+    const val RANDOM_END_MARGIN_MS = 5_000L
+
+    /** The random jump in repeat all: a random file of [count] other than [current], if there is another. */
+    fun randomIndex(current: Int, count: Int, random: Random = Random.Default): Int =
+        if (count <= 1) 0 else (current + 1 + random.nextInt(count - 1)) % count
 
     /** "4:05", "1:02:03". */
     fun format(ms: Long): String {

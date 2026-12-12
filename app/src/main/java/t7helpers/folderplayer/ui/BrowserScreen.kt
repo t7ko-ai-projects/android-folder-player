@@ -42,6 +42,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -67,6 +68,7 @@ fun RootsScreen(
     onShowPlayer: () -> Unit,
 ) {
     var removing by remember { mutableStateOf<Root?>(null) }
+    val version = appVersion()
     Scaffold(
         topBar = {
             TopAppBar(
@@ -89,11 +91,14 @@ fun RootsScreen(
     ) { padding ->
         if (roots.isEmpty()) {
             Box(Modifier.padding(padding).fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
-                Text(
-                    "Add a folder with audio files. Folder Player shows its subfolders and plays " +
-                        "the files of one folder in a row. You can add several folders.",
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+                Column {
+                    Text(
+                        "Add a folder with audio files. Folder Player shows its subfolders and plays " +
+                            "the files of one folder in a row. You can add several folders.",
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                    VersionLine(version, Modifier.padding(top = 16.dp))
+                }
             }
         } else {
             LazyColumn(contentPadding = padding) {
@@ -111,12 +116,14 @@ fun RootsScreen(
                     )
                 }
                 item {
-                    Text(
-                        "Long-press a folder to remove it from the list.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(16.dp),
-                    )
+                    Column(Modifier.padding(16.dp)) {
+                        Text(
+                            "Long-press a folder to remove it from the list.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        VersionLine(version, Modifier.padding(top = 8.dp))
+                    }
                 }
             }
         }
@@ -130,6 +137,23 @@ fun RootsScreen(
             dismissButton = { TextButton(onClick = { removing = null }) { Text("Cancel") } },
         )
     }
+}
+
+/** The installed version (versionName), shown under the folder list. */
+@Composable
+private fun appVersion(): String {
+    val context = LocalContext.current
+    return remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "" }
+}
+
+@Composable
+private fun VersionLine(version: String, modifier: Modifier) {
+    Text(
+        "Folder Player $version",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier,
+    )
 }
 
 private fun rootStatus(root: Root): String = when {
